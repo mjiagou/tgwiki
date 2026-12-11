@@ -2,12 +2,18 @@
 import { Layout } from "vuepress-theme-hope/client";
 import { usePageFrontmatter } from "vuepress/client";
 import ArticleTopAd from "../components/ArticleTopAd.vue";
+import SidebarTopAd from "../components/SidebarTopAd.vue";
 
 const frontmatter = usePageFrontmatter();
 </script>
 
 <template>
   <Layout>
+    <!-- 在文章页左上角侧边栏顶部放置广告 -->
+    <template #sidebarTop>
+      <SidebarTopAd v-if="!frontmatter.home" />
+    </template>
+
     <!-- 在文章页标题上方放置广告 -->
     <template #pageTop>
       <ArticleTopAd v-if="!frontmatter.home" />
